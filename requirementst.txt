@@ -1,0 +1,6 @@
+dvc
+pandas
+scikit-lear
+numpy
+matplotlib
+seaborn

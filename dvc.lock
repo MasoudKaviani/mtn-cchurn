@@ -1,0 +1,74 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: C:\ProgramData\anaconda3\python.exe src/prepare.py
+    deps:
+    - path: data/telecomchurn.csv
+      hash: md5
+      md5: 55475fac82f83e08f4d7efee40281675
+      size: 37048
+    - path: src/prepare.py
+      hash: md5
+      md5: 4c2cb5024bd87093525a4f44b8f41c60
+      size: 929
+    params:
+      params.yaml:
+        prepare:
+          test_size: 0.2
+          random_state: 42
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 2785e5a0ef473d8a67d10007c6540d70
+      size: 6683
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 2c17cdda23384f8d73c4304a3e0ddc15
+      size: 26446
+  train:
+    cmd: C:\ProgramData\anaconda3\python.exe src/train.py
+    deps:
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 2c17cdda23384f8d73c4304a3e0ddc15
+      size: 26446
+    - path: src/train.py
+      hash: md5
+      md5: d05cce065f51d773855fc0d6b901fd5a
+      size: 787
+    params:
+      params.yaml:
+        train:
+          model_type: random_forest
+          n_estimators: 200
+          max_depth: 10
+          random_state: 42
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 42b8a5abf881f29323f1a9a8e6226b7a
+      size: 7075730
+  evaluate:
+    cmd: C:\ProgramData\anaconda3\python.exe src/evaluate.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 2785e5a0ef473d8a67d10007c6540d70
+      size: 6683
+    - path: models/model.pkl
+      hash: md5
+      md5: 42b8a5abf881f29323f1a9a8e6226b7a
+      size: 7075730
+    - path: src/evaluate.py
+      hash: md5
+      md5: 0d44aab6bd4e09977d119cc0ee16d3c4
+      size: 1035
+    params:
+      params.yaml:
+        evaluate:
+          metrics_file: metrics.json
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: dea62feed69ab95a49848aff1b63bb35
+      size: 116

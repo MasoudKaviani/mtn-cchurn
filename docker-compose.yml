@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  dvc-project:
+    build: .
+    container_name: telecom-churn-dvc
+    volumes:
+      - .:/app
+      - dvc-cache:/root/.dvc
+    working_dir: /app
+    stdin_open: true
+    tty: true
+    environment:
+      - PYTHONUNBUFFERED=1
+
+volumes:
+  dvc-cache:
